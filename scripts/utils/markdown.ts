@@ -1,12 +1,12 @@
 import { readFile, writeFile } from 'fs/promises';
 import { template } from 'underscore';
-import { Media, Status, User } from './mastodon';
+import type { Media, Status, User } from './mastodon.ts';
 
-enum File {
-  README = 'README.md',
-  README_TEMPLATE = 'README.md.erb',
-  STATUS_TEMPLATE = 'scripts/utils/status.md.erb',
-}
+const File = {
+  README: 'README.md',
+  README_TEMPLATE: 'README.md.erb',
+  STATUS_TEMPLATE: 'scripts/utils/status.md.erb',
+} as const;
 
 function buildImage(media_attachments: Status['mediaAttachments'] = []) {
   if (!media_attachments || !media_attachments.length) {
@@ -81,7 +81,7 @@ async function buildStatus(status: Status, user: User, media: Media) {
   return compiled(data);
 }
 
-async function getTemplate(templatePath: File) {
+async function getTemplate(templatePath: string) {
   return template(await readFile(templatePath, 'utf8'));
 }
 

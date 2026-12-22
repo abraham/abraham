@@ -1,5 +1,5 @@
-import { updateReadme } from './utils/markdown';
-import { getStatuses } from './utils/mastodon';
+import { updateReadme } from './utils/markdown.ts';
+import { getStatuses } from './utils/mastodon.ts';
 
 const { MASTODON_ACCESS_TOKEN, MASTODON_SERVER_URL, MASTODON_ACCOUNT_ID } = process.env;
 
