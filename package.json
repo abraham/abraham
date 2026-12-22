@@ -7,7 +7,7 @@
     "build": "tsc --noEmit",
     "format": "prettier --write .",
     "lint": "prettier --check .",
-    "test": "npm run lint",
+    "test": "node --test",
     "update-statuses": "ts-node-script ./scripts/update-statuses.ts"
   },
   "repository": {
