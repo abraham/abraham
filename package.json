@@ -3,12 +3,16 @@
   "version": "0.0.0",
   "description": "<!-- **abraham/abraham** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.",
   "main": "index.js",
+  "type": "module",
+  "engines": {
+    "node": "26"
+  },
   "scripts": {
     "build": "tsc --noEmit",
     "format": "prettier --write .",
     "lint": "prettier --check .",
-    "test": "npm run lint",
-    "update-statuses": "ts-node-script ./scripts/update-statuses.ts"
+    "test": "node --test",
+    "update-statuses": "node ./scripts/update-statuses.ts"
   },
   "repository": {
     "type": "git",
@@ -21,11 +25,10 @@
   },
   "homepage": "https://github.com/abraham/abraham#readme",
   "devDependencies": {
-    "@tsconfig/node20": "^20.1.11",
+    "@tsconfig/node26": "^26.0.2",
     "@types/node": "^26.6.12",
     "@types/underscore": "^1.13.0",
     "prettier": "3.10.3",
-    "ts-node": "^10.9.2",
     "typescript": "^7.1.2",
     "underscore": "^1.13.8"
   },
