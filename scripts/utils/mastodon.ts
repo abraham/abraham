@@ -16,15 +16,30 @@ export type Status = MastodonStatus;
 export type User = MastodonAccount;
 export type Media = MastodonMediaAttachment[];
 
+export interface StatusFilters {
+  limit?: number;
+  onlyMedia?: boolean;
+  excludeReplies?: boolean;
+  excludeReblogs?: boolean;
+  pinned?: boolean;
+  tagged?: string;
+}
+
 export async function getStatuses({
   accessToken,
   serverUrl,
   accountId,
+  limit = 20,
+  onlyMedia = false,
+  excludeReplies = true,
+  excludeReblogs = true,
+  pinned = false,
+  tagged,
 }: {
   accessToken: string;
   serverUrl: string;
   accountId: string;
-}): Promise<MastodonApiResponse> {
+} & StatusFilters): Promise<MastodonApiResponse> {
   const client = createRestAPIClient({
     url: serverUrl,
     accessToken,
@@ -33,11 +48,14 @@ export async function getStatuses({
   // Get the account info
   const account = await client.v1.accounts.$select(accountId).fetch();
 
-  // Get the account's statuses
+  // Get the account's statuses, requesting the maximum so enough remain after filtering
   const allStatuses = await client.v1.accounts.$select(accountId).statuses.list({
     limit: 40,
-    excludeReplies: true,
-    excludeReblogs: true,
+    onlyMedia,
+    excludeReplies,
+    excludeReblogs,
+    pinned,
+    tagged,
   });
 
   // Filter to only include public statuses
@@ -48,7 +66,7 @@ export async function getStatuses({
   }
 
   return {
-    data: statuses.slice(0, 5),
+    data: statuses.slice(0, limit),
     account: account,
   };
 }

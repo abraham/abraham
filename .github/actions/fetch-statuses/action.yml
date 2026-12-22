@@ -1,0 +1,52 @@
+name: Fetch Mastodon statuses
+description: Fetch an account and its recent public statuses. Requires checkout, setup-node and npm ci to run first.
+inputs:
+  access-token:
+    description: Mastodon API access token
+    required: true
+  server-url:
+    description: Mastodon server URL
+    required: true
+  account-id:
+    description: Mastodon account ID
+    required: true
+  limit:
+    description: Maximum number of public statuses to return, from 1 to 40
+    default: '20'
+  only-media:
+    description: Only return statuses with attachments
+    default: 'false'
+  exclude-replies:
+    description: Filter out replies to other accounts
+    default: 'true'
+  exclude-reblogs:
+    description: Filter out boosts
+    default: 'true'
+  pinned:
+    description: Only return pinned statuses
+    default: 'false'
+  tagged:
+    description: Only return statuses using this hashtag, without the #
+outputs:
+  account:
+    description: The account as JSON
+    value: ${{ steps.fetch.outputs.account }}
+  statuses:
+    description: Recent public statuses as a JSON array, without the account on each one
+    value: ${{ steps.fetch.outputs.statuses }}
+runs:
+  using: composite
+  steps:
+    - id: fetch
+      run: npm run fetch-statuses
+      shell: bash
+      env:
+        MASTODON_ACCESS_TOKEN: ${{ inputs.access-token }}
+        MASTODON_SERVER_URL: ${{ inputs.server-url }}
+        MASTODON_ACCOUNT_ID: ${{ inputs.account-id }}
+        MASTODON_LIMIT: ${{ inputs.limit }}
+        MASTODON_ONLY_MEDIA: ${{ inputs.only-media }}
+        MASTODON_EXCLUDE_REPLIES: ${{ inputs.exclude-replies }}
+        MASTODON_EXCLUDE_REBLOGS: ${{ inputs.exclude-reblogs }}
+        MASTODON_PINNED: ${{ inputs.pinned }}
+        MASTODON_TAGGED: ${{ inputs.tagged }}
