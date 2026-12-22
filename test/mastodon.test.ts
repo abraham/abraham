@@ -11,8 +11,8 @@ function mockApi(t: TestContext, statuses: { id: string; visibility: string }[])
   });
 }
 
-test('returns the first five public statuses', async (t) => {
-  const visibilities = ['unlisted', 'public', 'private', ...Array(6).fill('public')];
+test('returns the first 20 public statuses by default', async (t) => {
+  const visibilities = ['unlisted', 'public', 'private', ...Array(25).fill('public')];
   mockApi(
     t,
     visibilities.map((visibility, index) => ({ id: String(index), visibility })),
@@ -22,7 +22,7 @@ test('returns the first five public statuses', async (t) => {
 
   assert.deepEqual(
     data.map((status) => status.id),
-    ['1', '3', '4', '5', '6'],
+    ['1', ...Array.from({ length: 19 }, (_, index) => String(index + 3))],
   );
   assert.equal(account.id, '1');
 });

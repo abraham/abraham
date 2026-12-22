@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build": "tsc --noEmit",
+    "fetch-statuses": "node ./scripts/fetch-statuses.ts",
     "format": "prettier --write .",
     "lint": "prettier --check .",
     "test": "node --test",
