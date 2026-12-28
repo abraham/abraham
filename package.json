@@ -31,7 +31,7 @@
     "@types/underscore": "^1.13.0",
     "prettier": "3.10.3",
     "typescript": "^7.1.2",
-    "underscore": "^1.13.8"
+    "underscore": "^1.13.9"
   },
   "dependencies": {
     "masto": "^8.0.1"
